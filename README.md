@@ -1,4 +1,4 @@
-﻿# AquaSense — surveillance intelligente de la qualité de l’eau
+# AquaSense — surveillance intelligente de la qualité de l’eau
 
 Prototype de pipeline Edge–Cloud qui rejoue les mesures d’un jeu de données AquaSense via MQTT, valide les messages capteurs, détecte les valeurs inhabituelles et compare une baseline statistique à un modèle supervisé.
 
@@ -78,6 +78,7 @@ Démarrer le subscriber **avant** le publisher : les messages MQTT ne sont pas c
 - [Phase 2 — MQTT](outputs/phase2-mqtt.md)
 - [Phase 3 — traitement Edge](outputs/phase3-edge.md)
 - [Phase 4 — apprentissage automatique](outputs/phase4-ml.md)
+- [Guide explicatif à partager avec le groupe (Word)](outputs/guide-presentation-aquasense.docx)
 - [Évaluation Phase 4 en JSON](outputs/phase4-ml-evaluation.json)
 
 ## Source et attribution des données

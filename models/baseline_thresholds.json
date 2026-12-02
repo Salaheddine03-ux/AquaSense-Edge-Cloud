@@ -1,0 +1,56 @@
+{
+  "method": "tukey_iqr",
+  "method_name": "tukey_iqr_1.5_normal_training_rows",
+  "description": "Univariate Tukey IQR fences calibrated on labeled NORMAL training rows. These are statistical outlier bounds for synthetic data, not water-safety limits.",
+  "iqr_factor": 1.5,
+  "training_window": {
+    "day_from": 1,
+    "day_through": 20
+  },
+  "training_filter": "ground_truth_tier == NORMAL (used for calibration only)",
+  "training_rows": 7063,
+  "features": {
+    "DO_mgL": {
+      "q1": 5.599,
+      "q3": 7.397,
+      "iqr": 1.798,
+      "lower": 2.902,
+      "upper": 10.094000000000001
+    },
+    "pH": {
+      "q1": 7.259,
+      "q3": 7.741,
+      "iqr": 0.4819999999999993,
+      "lower": 6.536000000000001,
+      "upper": 8.463999999999999
+    },
+    "Temperature_C": {
+      "q1": 27.484,
+      "q3": 28.824,
+      "iqr": 1.3399999999999999,
+      "lower": 25.474000000000004,
+      "upper": 30.834000000000003
+    },
+    "NH3_mgL": {
+      "q1": 0.0191,
+      "q3": 0.027,
+      "iqr": 0.0079,
+      "lower": 0.007249999999999998,
+      "upper": 0.03885
+    },
+    "Turbidity_NTU": {
+      "q1": 19.94,
+      "q3": 23.91,
+      "iqr": 3.969999999999999,
+      "lower": 13.985000000000003,
+      "upper": 29.865
+    },
+    "Salinity_ppt": {
+      "q1": 0.311,
+      "q3": 0.511,
+      "iqr": 0.2,
+      "lower": 0.010999999999999954,
+      "upper": 0.811
+    }
+  }
+}

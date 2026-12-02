@@ -1,0 +1,84 @@
+{
+  "project": "AquaSense",
+  "target": "actionable_alert",
+  "features": [
+    "DO_mgL",
+    "pH",
+    "Temperature_C",
+    "NH3_mgL",
+    "Turbidity_NTU",
+    "Salinity_ppt"
+  ],
+  "excluded_fields": [
+    "incident_type",
+    "ground_truth_tier",
+    "ground_truth_rank",
+    "actionable_alert",
+    "baseline_alert",
+    "reasoning_proxy_alert",
+    "reasoning_proxy_score"
+  ],
+  "model": "StandardScaler + LogisticRegression(class_weight=balanced)",
+  "selection": {
+    "fit_days": [
+      1,
+      15
+    ],
+    "fit_rows": 5400,
+    "fit_positive_rows": 41,
+    "validation_days": [
+      16,
+      20
+    ],
+    "validation_rows": 1800,
+    "validation_positive_rows": 27,
+    "probability_threshold": 0.9153027841672965,
+    "validation_f1_at_selected_threshold": 0.9411764705882353,
+    "final_fit_days": [
+      1,
+      20
+    ],
+    "final_fit_rows": 7200,
+    "final_fit_positive_rows": 68,
+    "test_days": [
+      21,
+      30
+    ],
+    "test_rows": 3600,
+    "test_positive_rows": 129,
+    "threshold_selection": "maximize validation F1; ties prefer higher precision then higher threshold"
+  },
+  "test_metrics": {
+    "supervised_logistic_regression": {
+      "tn": 3463,
+      "fp": 8,
+      "fn": 9,
+      "tp": 120,
+      "precision": 0.9375,
+      "recall": 0.9302325581395349,
+      "f1": 0.933852140077821,
+      "accuracy": 0.9952777777777778,
+      "specificity": 0.9976951887064247,
+      "predicted_alerts": 128,
+      "actual_alerts": 129
+    },
+    "tukey_iqr_edge_baseline": {
+      "tn": 3355,
+      "fp": 116,
+      "fn": 17,
+      "tp": 112,
+      "precision": 0.49122807017543857,
+      "recall": 0.8682170542635659,
+      "f1": 0.6274509803921569,
+      "accuracy": 0.9630555555555556,
+      "specificity": 0.9665802362431576,
+      "predicted_alerts": 228,
+      "actual_alerts": 129
+    }
+  },
+  "versions": {
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.2"
+  },
+  "caveat": "Synthetic dataset; exploratory temporal holdout results, not a water-safety or real-world performance guarantee."
+}

@@ -1,0 +1,23 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    ports: ["1883:1883"]
+    mem_limit: 128m
+    cpus: 0.25
+    restart: unless-stopped
+
+  edge-service:
+    build: { context: ../.., dockerfile: infrastructure/edge/Dockerfile.edge }
+    environment: { MQTT_HOST: mosquitto }
+    depends_on: [mosquitto]
+    mem_limit: 256m
+    cpus: 0.5
+    restart: unless-stopped
+
+  simulator:
+    build: { context: ../.., dockerfile: infrastructure/edge/Dockerfile.simulator }
+    environment: { MQTT_HOST: mosquitto }
+    command: ["--sensor-count", "15", "--rate", "10", "--max-messages", "50"]
+    profiles: ["sim"]

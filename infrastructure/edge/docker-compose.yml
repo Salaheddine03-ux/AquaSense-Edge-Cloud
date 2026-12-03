@@ -1,0 +1,44 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    ports: ["1883:1883"]
+    mem_limit: 128m
+    cpus: 0.25
+    restart: unless-stopped
+
+  edge-service:
+    build: { context: ../.., dockerfile: infrastructure/edge/Dockerfile.edge }
+    environment: { MQTT_HOST: mosquitto }
+    depends_on: [mosquitto]
+    mem_limit: 256m
+    cpus: 0.5
+    restart: unless-stopped
+
+  simulator:
+    build: { context: ../.., dockerfile: infrastructure/edge/Dockerfile.simulator }
+    environment: { MQTT_HOST: mosquitto }
+    command: ["--sensor-count", "15", "--rate", "10", "--max-messages", "50"]
+    profiles: ["sim"]
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    command: ["--path.rootfs=/host"]
+    pid: host
+    volumes: ["/:/host:ro,rslave"]
+    ports: ["9100:9100"]
+    restart: unless-stopped
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    privileged: true
+    devices: ["/dev/kmsg"]
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    ports: ["8081:8080"]
+    restart: unless-stopped

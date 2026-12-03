@@ -1,0 +1,7 @@
+FROM python:3.13-slim
+WORKDIR /app
+RUN pip install --no-cache-dir paho-mqtt==2.2.0
+COPY simulator/ simulator/
+COPY data/processed/sensor_readings.csv data/processed/
+ENV PYTHONUNBUFFERED=1
+ENTRYPOINT ["python", "simulator/publisher.py"]
